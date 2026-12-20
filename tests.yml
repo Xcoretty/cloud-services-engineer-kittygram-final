@@ -1,3 +1,5 @@
-repo_owner: ваш_логин_на_гитхабе
-kittygram_domain: полная ссылка (http://<ip-адрес вашей ВМ>:<порт gateway>) на ваш проект Kittygram
-dockerhub_username: ваш_логин_на_докерхабе 
+repo_owner: Xcoretty
+kittygram_domain: https://github.com/Xcoretty/cloud-services-engineer-kittygram-final.git
+dockerhub_username: xcoretty
+EDU_PROVISIONING_ID: s4270145
+
