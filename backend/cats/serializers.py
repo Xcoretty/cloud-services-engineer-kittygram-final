@@ -5,7 +5,8 @@ import webcolors
 from django.core.files.base import ContentFile
 from rest_framework import serializers
 
-from .models import Achievement, AchievementCat, Cat
+from .models import Achievement as Ach
+from .models import AchievementCat, Cat
 
 
 class Hex2NameColor(serializers.Field):
@@ -24,7 +25,7 @@ class AchievementSerializer(serializers.ModelSerializer):
     achievement_name = serializers.CharField(source='name')
 
     class Meta:
-        model = Achievement
+        model = Ach
         fields = ('id', 'achievement_name')
 
 
@@ -48,7 +49,8 @@ class CatSerializer(serializers.ModelSerializer):
     class Meta:
         model = Cat
         fields = (
-            'id', 'name', 'color', 'birth_year', 'achievements', 'owner', 'age',
+            'id', 'name', 'color',
+            'birth_year', 'achievements', 'owner', 'age',
             'image'
         )
         read_only_fields = ('owner',)
@@ -64,7 +66,7 @@ class CatSerializer(serializers.ModelSerializer):
             achievements = validated_data.pop('achievements')
             cat = Cat.objects.create(**validated_data)
             for achievement in achievements:
-                current_achievement, status = Achievement.objects.get_or_create(
+                current_achievement, status = Ach.objects.get_or_create(
                     **achievement
                 )
                 AchievementCat.objects.create(
@@ -83,7 +85,7 @@ class CatSerializer(serializers.ModelSerializer):
             achievements_data = validated_data.pop('achievements')
             lst = []
             for achievement in achievements_data:
-                current_achievement, status = Achievement.objects.get_or_create(
+                current_achievement, status = Ach.objects.get_or_create(
                     **achievement
                 )
                 lst.append(current_achievement)
